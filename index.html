@@ -1601,6 +1601,13 @@
         const initLow = db.products.filter(p => p.qty <= (db.settings.lowStockLimit || 5)).length;
         if(initLow > 0) setTimeout(() => showToast(`⚠️ تنبيه: يوجد ${initLow} أصناف قربت تخلص — راجعي قائمة النواقص`, 'error'), 800);
     </script>
+    <script>
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+    }
+</script>
 </body>
-</html>
+
 ```
