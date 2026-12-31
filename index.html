@@ -73,6 +73,22 @@
             .receipt-copy-break { page-break-after: always; }
             .no-print { display: none !important; }
         }
+        @media print {
+    #receipt-print-area, #receipt-print-area * {
+        font-family: 'Tahoma', 'Arial', sans-serif !important;
+        font-weight: 700 !important;
+        color: #000000 !important;
+        -webkit-font-smoothing: none !important;
+        letter-spacing: 0 !important;
+    }
+    #receipt-print-area img {
+        filter: grayscale(100%) contrast(350%) brightness(1.05) !important;
+        image-rendering: -webkit-optimize-contrast !important;
+    }
+    #receipt-print-area hr {
+        border-top: 1.5px solid #000000 !important;
+    }
+}
     </style>
     <style id="dynamic-print-style"></style>
 </head>
